@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NXT LVL — Gym & Performance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #0d0d0d;
+      --ink: #171717;
+      --orange: #ff5a20;
+      --cream: #f3efe7;
+      --white: #fff;
+      --line: rgba(255,255,255,.15);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Manrope", sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+
+    .nav {
+      height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1380px;
+      margin: auto;
+      padding: 0 36px;
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 20;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 30px;
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+    .brand i {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      background: var(--orange);
+      margin-left: 3px;
+      transform: skew(-12deg);
+    }
+    .nav-links { display: flex; gap: 38px; align-items: center; }
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+    .nav-links a:hover { color: var(--orange); }
+    .join-btn {
+      border: 0;
+      background: var(--orange);
+      color: white;
+      height: 48px;
+      padding: 0 24px;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .join-btn:hover { background: #d84412; }
+    .menu-btn { display: none; background: none; border: 0; color: white; font-size: 24px; }
+
+    .hero {
+      min-height: 760px;
+      height: 92vh;
+      max-height: 900px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #111;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(11,11,11,.96) 0%, rgba(11,11,11,.78) 42%, rgba(11,11,11,.12) 78%),
+        url("https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1800&q=88") center 28%/cover;
+      filter: grayscale(100%);
+      transform: scale(1.02);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 430px;
+      height: 430px;
+      right: -170px;
+      top: 100px;
+      border: 1px solid rgba(255,90,32,.45);
+      border-radius: 50%;
+      box-shadow: 0 0 0 70px rgba(255,90,32,.04), 0 0 0 140px rgba(255,90,32,.025);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: 1380px;
+      max-width: 100%;
+      margin: auto;
+      padding: 120px 36px 40px;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .eyebrow::before { content:""; width: 42px; height: 2px; background: var(--orange); }
+    h1 {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(82px, 9vw, 150px);
+      line-height: .82;
+      letter-spacing: 1px;
+      max-width: 790px;
+      text-transform: uppercase;
+    }
+    h1 span {
+      color: transparent;
+      -webkit-text-stroke: 2px var(--white);
+    }
+    .hero-copy {
+      max-width: 520px;
+      color: #ccc;
+      line-height: 1.8;
+      font-size: 15px;
+      margin: 30px 0;
+    }
+    .hero-actions { display: flex; align-items: center; gap: 30px; }
+    .hero .join-btn { height: 58px; padding: 0 32px; }
+    .text-link {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border-bottom: 1px solid #777;
+      padding-bottom: 8px;
+    }
+    .text-link:hover { color: var(--orange); border-color: var(--orange); }
+
+    .stats {
+      position: absolute;
+      z-index: 3;
+      bottom: 0;
+      right: max(36px, calc((100% - 1308px)/2));
+      display: grid;
+      grid-template-columns: repeat(3, 150px);
+      background: var(--orange);
+    }
+    .stat { height: 110px; display:flex; flex-direction:column; justify-content:center; padding: 0 28px; border-right: 1px solid rgba(0,0,0,.12); }
+    .stat:last-child { border: 0; }
+    .stat strong { font-family:"Bebas Neue"; font-size: 42px; line-height: 1; }
+    .stat span { font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-top: 7px; }
+
+    .section { max-width: 1380px; margin: auto; padding: 110px 36px; }
+    .programs { background: var(--cream); color: var(--ink); }
+    .programs-inner { max-width: 1308px; margin: auto; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; margin-bottom:42px; }
+    .section-head h2 {
+      font-family:"Bebas Neue";
+      font-size: clamp(54px, 6vw, 82px);
+      line-height: .95;
+      text-transform: uppercase;
+    }
+    .section-head h2 span { color: var(--orange); }
+    .program-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:18px; }
+    .program-card {
+      min-height: 420px;
+      position: relative;
+      overflow:hidden;
+      background:#222;
+      cursor:pointer;
+    }
+    .program-card img { width:100%; height:100%; object-fit:cover; position:absolute; filter: grayscale(100%) brightness(.72); transition:.5s ease; }
+    .program-card:hover img { transform:scale(1.05); filter: grayscale(20%) brightness(.75); }
+    .program-card::after { content:""; position:absolute; inset:0; background:linear-gradient(0deg, rgba(10,10,10,.95), transparent 60%); }
+    .card-content { position:absolute; z-index:2; left:28px; right:28px; bottom:26px; color:white; }
+    .card-num { color:var(--orange); font-family:"Bebas Neue"; font-size:16px; }
+    .card-content h3 { font-family:"Bebas Neue"; font-size:38px; letter-spacing:.5px; margin:5px 0 10px; }
+    .card-content p { color:#bbb; font-size:13px; line-height:1.6; max-width:270px; }
+
+    .experience { background:#111; padding-top:100px; padding-bottom:100px; }
+    .experience-inner { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:70px; max-width:1308px; margin:auto; }
+    .experience-image { height:570px; position:relative; }
+    .experience-image img { width:100%; height:100%; object-fit:cover; filter:grayscale(100%); }
+    .experience-image::before { content:""; position:absolute; width:90px; height:90px; left:-20px; top:-20px; border:1px solid var(--orange); z-index:-1; }
+    .experience-copy { max-width:520px; }
+    .experience-copy h2 { font-family:"Bebas Neue"; font-size:80px; line-height:.9; margin:18px 0 28px; }
+    .experience-copy h2 span { color:var(--orange); }
+    .experience-copy > p { color:#aaa; line-height:1.8; font-size:14px; margin-bottom:32px; }
+    .feature-list { border-top:1px solid #333; }
+    .feature { display:flex; align-items:center; gap:18px; padding:17px 0; border-bottom:1px solid #333; font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:.7px; }
+    .feature b { color:var(--orange); font-family:"Bebas Neue"; font-size:20px; }
+
+    .pricing { background:var(--cream); color:var(--ink); }
+    .pricing-inner { max-width:1308px; margin:auto; }
+    .pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .price-card { background:#fff; padding:38px; min-height:430px; position:relative; border:1px solid #ddd; }
+    .price-card.featured { background:var(--ink); color:white; transform:translateY(-18px); border:0; }
+    .popular { position:absolute; right:20px; top:20px; background:var(--orange); color:white; font-size:9px; font-weight:800; letter-spacing:1px; padding:7px 9px; }
+    .price-card h3 { font-family:"Bebas Neue"; font-size:34px; }
+    .price { margin:20px 0 25px; font-family:"Bebas Neue"; font-size:68px; line-height:1; }
+    .price sup { font-family:"Manrope"; font-size:20px; vertical-align:top; }
+    .price span { font-family:"Manrope"; font-size:12px; color:#888; }
+    .benefits { list-style:none; border-top:1px solid #ddd; padding-top:18px; }
+    .featured .benefits { border-color:#444; }
+    .benefits li { padding:8px 0; font-size:13px; }
+    .benefits li::before { content:"✓"; color:var(--orange); font-weight:800; margin-right:10px; }
+    .price-card .join-btn { width:100%; margin-top:28px; background:var(--ink); }
+    .price-card.featured .join-btn { background:var(--orange); }
+
+    .cta { min-height:300px; background:var(--orange); color:white; display:flex; align-items:center; }
+    .cta-inner { width:1308px; max-width:100%; margin:auto; padding:60px 36px; display:flex; justify-content:space-between; align-items:center; }
+    .cta h2 { font-family:"Bebas Neue"; font-size:68px; line-height:.95; }
+    .cta .join-btn { background:white; color:var(--ink); height:58px; }
+    footer { background:#090909; }
+    .footer-inner { max-width:1308px; margin:auto; padding:40px 36px; display:flex; justify-content:space-between; align-items:center; color:#777; font-size:11px; }
+    .footer-links { display:flex; gap:24px; }
+
+    .modal { display:none; position:fixed; z-index:100; inset:0; background:rgba(0,0,0,.78); place-items:center; padding:20px; }
+    .modal.open { display:grid; }
+    .modal-box { width:min(480px,100%); background:var(--cream); color:var(--ink); padding:38px; position:relative; }
+    .modal-box h2 { font-family:"Bebas Neue"; font-size:48px; }
+    .modal-box p { color:#777; font-size:13px; margin:8px 0 24px; }
+    .close { position:absolute; right:18px; top:14px; border:0; background:none; font-size:24px; cursor:pointer; }
+    .modal form { display:grid; gap:12px; }
+    .modal input { height:50px; border:1px solid #ddd; background:white; padding:0 15px; outline:none; }
+    .modal input:focus { border-color:var(--orange); }
+    .modal form .join-btn { height:52px; margin-top:6px; }
+
+    @media (max-width: 900px) {
+      .nav { height:72px; padding:0 20px; }
+      .nav-links { display:none; position:absolute; top:72px; left:0; right:0; background:#111; padding:24px 20px; flex-direction:column; align-items:flex-start; }
+      .nav-links.open { display:flex; }
+      .nav > .join-btn { display:none; }
+      .menu-btn { display:block; }
+      .hero { min-height:680px; height:86vh; }
+      .hero::before { background:linear-gradient(90deg,rgba(11,11,11,.94),rgba(11,11,11,.32)), url("https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1000&q=85") 62% center/cover; }
+      .hero-inner { padding:100px 20px 40px; }
+      h1 { font-size:82px; }
+      .stats { right:20px; grid-template-columns:repeat(3,115px); }
+      .stat { height:90px; padding:0 16px; }
+      .stat strong { font-size:34px; }
+      .section { padding:80px 20px; }
+      .program-grid, .pricing-grid { grid-template-columns:1fr; }
+      .program-card { min-height:360px; }
+      .experience-inner { grid-template-columns:1fr; gap:40px; }
+      .experience-image { height:430px; }
+      .experience-copy h2 { font-size:64px; }
+      .price-card.featured { transform:none; }
+      .cta-inner { padding:50px 20px; align-items:flex-start; flex-direction:column; gap:30px; }
+      .cta h2 { font-size:54px; }
+    }
+    @media (max-width: 520px) {
+      h1 { font-size:62px; }
+      .hero-copy { max-width:330px; }
+      .stats { left:20px; right:20px; grid-template-columns:repeat(3,1fr); }
+      .stat { height:78px; }
+      .stat strong { font-size:28px; }
+      .stat span { font-size:8px; }
+      .hero-actions { gap:18px; }
+      .section-head { align-items:flex-start; flex-direction:column; gap:20px; }
+      .section-head h2 { font-size:58px; }
+      .experience-copy h2 { font-size:56px; }
+      .footer-inner { flex-direction:column; gap:20px; align-items:flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#">NXT LVL<i></i></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#programs">Programs</a>
+      <a href="#experience">Our Gym</a>
+      <a href="#pricing">Membership</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="join-btn" data-open-modal>Join Now</button>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="eyebrow">Train beyond limits</div>
+        <h1>Build your <span>best self.</span></h1>
+        <p class="hero-copy">Premium equipment, expert coaches, and an unstoppable community — everything you need to become the strongest version of yourself.</p>
+        <div class="hero-actions">
+          <button class="join-btn" data-open-modal>Start Training</button>
+          <a class="text-link" href="#programs">Explore Programs</a>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>12+</strong><span>Expert Coaches</span></div>
+        <div class="stat"><strong>24/7</strong><span>Open Access</span></div>
+        <div class="stat"><strong>1.2K</strong><span>Members</span></div>
+      </div>
+    </section>
+
+    <section class="programs" id="programs">
+      <div class="programs-inner section">
+        <div class="section-head">
+          <div><div class="eyebrow" style="color:#ff5a20">Find your fire</div><h2>Choose your <span>program</span></h2></div>
+          <a class="text-link" style="color:#171717" href="#pricing">View all programs</a>
+        </div>
+        <div class="program-grid">
+          <article class="program-card">
+            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=85" alt="Strength training">
+            <div class="card-content"><span class="card-num">01</span><h3>Strength Training</h3><p>Build power, improve form, and break every personal record.</p></div>
+          </article>
+          <article class="program-card">
+            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85" alt="High intensity training">
+            <div class="card-content"><span class="card-num">02</span><h3>HIIT & Conditioning</h3><p>Fast-paced sessions designed to torch calories and build endurance.</p></div>
+          </article>
+          <article class="program-card">
+            <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=900&q=85" alt="Personal coaching">
+            <div class="card-content"><span class="card-num">03</span><h3>Personal Coaching</h3><p>One-on-one guidance shaped around your goals and lifestyle.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="experience section" id="experience">
+      <div class="experience-inner">
+        <div class="experience-image">
+          <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=1000&q=85" alt="Modern gym interior">
+        </div>
+        <div class="experience-copy">
+          <div class="eyebrow">More than a gym</div>
+          <h2>A place to<br><span>level up.</span></h2>
+          <p>We built NXT LVL for people who expect more from their fitness. Every detail is engineered to keep you focused, challenged, and moving forward.</p>
+          <div class="feature-list">
+            <div class="feature"><b>01</b> State-of-the-art equipment</div>
+            <div class="feature"><b>02</b> Certified professional coaches</div>
+            <div class="feature"><b>03</b> Strong, supportive community</div>
+            <div class="feature"><b>04</b> Clean, premium facilities</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+      <div class="pricing-inner section">
+        <div class="section-head">
+          <div><div class="eyebrow" style="color:#ff5a20">Simple pricing</div><h2>Membership <span>plans</span></h2></div>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3>Starter</h3>
+            <div class="price"><sup>$</sup>29 <span>/ month</span></div>
+            <ul class="benefits"><li>Gym floor access</li><li>Locker room access</li><li>1 fitness assessment</li><li>Member app</li></ul>
+            <button class="join-btn" data-open-modal>Choose Plan</button>
+          </article>
+          <article class="price-card featured">
+            <span class="popular">MOST POPULAR</span>
+            <h3>Unlimited</h3>
+            <div class="price"><sup>$</sup>59 <span>/ month</span></div>
+            <ul class="benefits"><li>24/7 gym access</li><li>Unlimited group classes</li><li>Monthly body assessment</li><li>Guest passes</li></ul>
+            <button class="join-btn" data-open-modal>Choose Plan</button>
+          </article>
+          <article class="price-card">
+            <h3>Elite</h3>
+            <div class="price"><sup>$</sup>99 <span>/ month</span></div>
+            <ul class="benefits"><li>Everything in Unlimited</li><li>2 PT sessions monthly</li><li>Nutrition consultation</li><li>Priority class booking</li></ul>
+            <button class="join-btn" data-open-modal>Choose Plan</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contact">
+      <div class="cta-inner">
+        <h2>Ready to become<br>your strongest?</h2>
+        <button class="join-btn" data-open-modal>Claim Free Trial</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <a class="brand" href="#">NXT LVL<i></i></a>
+      <span>© 2026 NXT LVL Fitness. All rights reserved.</span>
+      <div class="footer-links"><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">YouTube</a></div>
+    </div>
+  </footer>
+
+  <div class="modal" id="joinModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button class="close" id="closeModal" aria-label="Close">×</button>
+      <h2 id="modalTitle">Join NXT LVL</h2>
+      <p>Start your 7-day free trial. No commitment required.</p>
+      <form id="joinForm">
+        <input type="text" placeholder="Full name" required>
+        <input type="email" placeholder="Email address" required>
+        <input type="tel" placeholder="Phone number" required>
+        <button class="join-btn" type="submit">Get My Free Trial</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => navLinks.classList.remove("open")));
+
+    const modal = document.getElementById("joinModal");
+    document.querySelectorAll("[data-open-modal]").forEach(button => {
+      button.addEventListener("click", () => modal.classList.add("open"));
+    });
+    document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", event => { if (event.target === modal) modal.classList.remove("open"); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape") modal.classList.remove("open"); });
+    document.getElementById("joinForm").addEventListener("submit", event => {
+      event.preventDefault();
+      event.currentTarget.innerHTML = '<div style="padding:30px 10px;text-align:center"><div style="font-family:Bebas Neue;font-size:42px">YOU\\'RE IN!</div><p style="margin:10px 0 0;color:#777">We\\'ll contact you shortly.</p></div>'
+    })
+  </script>
+</body>
+</html>
